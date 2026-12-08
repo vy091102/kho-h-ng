@@ -1,1 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣留學生生活誌 | Taiwan Study Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --text: #1F2933;
+      --muted: #5F6C7B;
+      --brick: #B84A39;       /* 校園紅磚色 */
+      --palm: #2D5A43;        /* 椰林深綠 */
+      --sunflower: #E5A024;   /* 向日葵暖黃 */
+      --mrt-blue: #1D6FA5;    /* 捷運藍 */
+      --border: #E8E2D9;
+      --shadow: 0 12px 32px rgba(31, 41, 51, 0.08);
+      --radius: 18px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* 導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--brick), var(--sunflower));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--brick);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--brick);
+      color: var(--brick);
+    }
+
+    .btn-primary {
+      background: var(--brick);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background: #9E3C2D;
+      transform: translateY(-1px);
+    }
+
+    /* 主視覺 Hero */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 64px 24px 56px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #EFE7DC;
+      color: var(--palm);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.22;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--brick);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--text);
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      padding: 12px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      background: #EAE4DC;
+    }
+
+    .floating-badge {
+      position: absolute;
+      bottom: -16px;
+      left: -16px;
+      background: var(--surface);
+      padding: 12px 18px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* 照片匯入提示列 */
+    .photo-toolbar {
+      max-width: 1180px;
+      margin: 0 auto 24px;
+      padding: 0 24px;
+    }
+
+    .toolbar-box {
+      background: #F3EDE3;
+      border: 1px dashed #CBBFA9;
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .upload-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .upload-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .upload-pill:hover {
+      border-color: var(--palm);
+      color: var(--palm);
+    }
+
+    /* 通用區塊標題 */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header .eyebrow {
+      color: var(--brick);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+    }
+
+    /* 四大生活章節卡片 (交錯排版) */
+    .chapters {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .chapter-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      background: var(--surface);
+      padding: 28px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-card.reverse .chapter-media {
+      order: 2;
+    }
+
+    .chapter-media {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #E9E2D8;
+      cursor: pointer;
+    }
+
+    .chapter-media img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .chapter-media:hover img {
+      transform: scale(1.03);
+    }
+
+    .media-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(31, 41, 51, 0.78);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .chapter-num {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .tag-palm { background: #E4F0EA; color: var(--palm); }
+    .tag-mrt { background: #E3EFF7; color: var(--mrt-blue); }
+    .tag-boba { background: #FDF1DA; color: #B47109; }
+    .tag-grad { background: #F8E5E2; color: var(--brick); }
+
+    .chapter-body h3 {
+      font-size: 1.55rem;
+      margin-bottom: 12px;
+    }
+
+    .chapter-body p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .chapter-highlights {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .chapter-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.94rem;
+    }
+
+    .chapter-highlights li::before {
+      content: "✦";
+      color: var(--brick);
+      font-weight: bold;
+    }
+
+    /* 留學生生存指南 (互動頁籤) */
+    .guide-box {
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 36px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #F8E5E2;
+      color: var(--brick);
+    }
+
+    .tab-panel {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .tab-panel.active {
+      display: grid;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tip-card {
+      background: var(--bg);
+      padding: 22px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .tip-icon {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .tip-card h4 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .tip-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Lightbox 燈箱 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 26, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 860px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .lightbox-content img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #111;
+      display: block;
+    }
+
+    .lightbox-caption {
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.9);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: #1F2933;
+      color: #E2E8F0;
+      padding: 48px 24px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-inner p {
+      color: #94A3B8;
+      font-size: 0.9rem;
+    }
+
+    /* 圖片載入失敗時的佔位美觀樣式 */
+    .img-fallback {
+      position: relative;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .chapter-card, .tab-panel {
+        grid-template-columns: 1fr;
+      }
+      .chapter-card.reverse .chapter-media {
+        order: 0;
+      }
+      nav ul {
+        display: none;
+      }
+      .floating-badge {
+        position: static;
+        margin-top: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-badge">台</div>
+        <span data-i18n="brand">台灣留學生生活誌</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#campus" data-i18n="nav_campus">校園日常</a></li>
+          <li><a href="#commute" data-i18n="nav_commute">城市通勤</a></li>
+          <li><a href="#boba" data-i18n="nav_boba">打工與美食</a></li>
+          <li><a href="#graduation" data-i18n="nav_grad">畢業回憶</a></li>
+          <li><a href="#guide" data-i18n="nav_guide">生存指南</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn-outline" id="langToggle">EN / 中文</button>
+        <a href="#guide" class="btn-primary" data-i18n="nav_cta">留學必看</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主視覺區 -->
+  <section class="hero">
+    <div>
+      <div class="hero-tag" data-i18n="hero_tag">🌴 Study & Live in Taiwan · 台北留學日常</div>
+      <h1 data-i18n="hero_title">從椰林大道到台北車站，記錄你在<span>台灣</span>的每一個青春日常</h1>
+      <p data-i18n="hero_desc">
+        騎著單車穿梭在紅磚校舍之間、搭上往台北車站的捷運、在街角手搖飲店打工學會第一句台語，直到鳳凰花開時捧著向日葵拍下畢業合照——這就是屬於台灣留學生的真實日常。
+      </p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="#campus" class="btn-primary" data-i18n="hero_btn1">探索四大生活場景 ↓</a>
+        <a href="#guide" class="btn-outline" data-i18n="hero_btn2">查看留學指南</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <strong>24 hr</strong>
+          <span data-i18n="stat1">便利商店與城市溫度</span>
+        </div>
+        <div class="stat-item">
+          <strong>MRT + Bike</strong>
+          <span data-i18n="stat2">最方便的校園通勤網</span>
+        </div>
+        <div class="stat-item">
+          <strong>100%</strong>
+          <span data-i18n="stat3">專屬台灣的人情味</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <img id="img-hero" src="photo3.jpg" alt="台灣大學校園椰林大道與台北101" onerror="handleImgError(this, '校園椰林大道 (photo3.jpg)')" />
+      </div>
+      <div class="floating-badge">
+        <span>📍</span>
+        <span data-i18n="hero_badge">金色夕陽下的校園大道 · 遠眺台北 101</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 照片即時匯入工具列 (方便本地測試直接選圖) -->
+  <div class="photo-toolbar">
+    <div class="toolbar-box">
+      <span data-i18n="toolbar_hint">💡 若圖片尚未顯示，請將 4 張照片命名為 <b>photo1.jpg ~ photo4.jpg</b> 放於同資料夾，或直接點右側按鈕載入：</span>
+      <div class="upload-pills">
+        <label class="upload-pill">🎓 1. 畢業照 <input type="file" accept="image/*" hidden onchange="loadLocalImg(this, 'img-grad')"></label>
+        <label class="upload-pill">🚇 2. 捷運照 <input type="file" accept="image/*" hidden onchange="loadLocalImg(this, 'img-mrt')"></label>
+        <label class="upload-pill">🌴 3. 校園照 <input type="file" accept="image/*" hidden onchange="loadLocalImg(this, 'img-campus', 'img-hero')"></label>
+        <label class="upload-pill">🧋 4. 手搖飲照 <input type="file" accept="image/*" hidden onchange="loadLocalImg(this, 'img-boba')"></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 四大生活章節 -->
+  <section class="section">
+    <div class="section-header">
+      <span class="eyebrow" data-i18n="chapters_eyebrow">FOUR CHAPTERS OF TAIWAN LIFE</span>
+      <h2 data-i18n="chapters_title">四張照片，讀懂台灣留學生活的四種模樣</h2>
+      <p data-i18n="chapters_sub">點擊任一張照片可放大檢視細節，帶你從開學走到畢業。</p>
+    </div>
+
+    <div class="chapters">
+      <!-- 章節 1: 校園與單車 (對應圖3) -->
+      <article class="chapter-card" id="campus">
+        <div class="chapter-media" onclick="openLightbox('img-campus', '章節 01：椰林大道與單車通勤')">
+          <img id="img-campus" src="photo3.jpg" alt="校園椰林大道與騎單車的學生" onerror="handleImgError(this, '請放入校園照 photo3.jpg')" />
+          <span class="media-caption">🔍 點擊放大檢視</span>
+        </div>
+        <div class="chapter-body">
+          <span class="chapter-num tag-palm">01 · CAMPUS & CYCLING</span>
+          <h3 data-i18n="c1_title">椰林樹影下，騎著單車趕早八的校園日常</h3>
+          <p data-i18n="c1_desc">
+            台灣的大學校園總是充滿生氣。清晨微涼的陽光灑在紅磚建築與高聳的椰子樹上，學生們背著後背包、騎著附有菜籃的腳踏車穿梭於教學大樓之間，抬頭還能看見遠方的台北 101。
+          </p>
+          <ul class="chapter-highlights">
+            <li data-i18n="c1_h1">二手腳踏車與 YouBike 是校園內最必備的移動神器</li>
+            <li data-i18n="c1_h2">綜合教學大樓與圖書館是期中考週的共同戰場</li>
+            <li data-i18n="c1_h3">下課後與各國同學在草地散步、討論分組報告</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 章節 2: 台北捷運通勤 (對應圖2) -->
+      <article class="chapter-card reverse" id="commute">
+        <div class="chapter-media" onclick="openLightbox('img-mrt', '章節 02：下一站，台北車站')">
+          <img id="img-mrt" src="photo2.jpg" alt="台北捷運車廂內通勤學生" onerror="handleImgError(this, '請放入捷運照 photo2.jpg')" />
+          <span class="media-caption">🔍 點擊放大檢視</span>
+        </div>
+        <div class="chapter-body">
+          <span class="chapter-num tag-mrt">02 · TAIPEI MRT COMMUTE</span>
+          <h3 data-i18n="c2_title">下一站：台北車站，隨身一把傘的捷運日常</h3>
+          <p data-i18n="c2_desc">
+            結束一天的課程或前往市區實習，只要一張悠遊卡（EasyCard）就能暢行大台北。在乾淨安靜的捷運車廂裡，大家低頭滑著手機、戴上耳機複習筆記，手邊總少不了一把應付台北午後陣雨的長傘。
+          </p>
+          <ul class="chapter-highlights">
+            <li data-i18n="c2_h1">台北車站是串聯高鐵、台鐵與多條捷運線的心臟樞紐</li>
+            <li data-i18n="c2_h2">車廂內禁止飲食與口香糖，是留學生第一天就學會的默契</li>
+            <li data-i18n="c2_h3">通勤時間也是滑手機查詢美食地圖與聯絡朋友的片刻</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 章節 3: 手搖飲打工與夜市街景 (對應圖4) -->
+      <article class="chapter-card" id="boba">
+        <div class="chapter-media" onclick="openLightbox('img-boba', '章節 03：手搖飲店的打工時光')">
+          <img id="img-boba" src="photo4.jpg" alt="手搖飲店製作珍珠奶茶" onerror="handleImgError(this, '請放入手搖飲照 photo4.jpg')" />
+          <span class="media-caption">🔍 點擊放大檢視</span>
+        </div>
+        <div class="chapter-body">
+          <span class="chapter-num tag-boba">03 · PART-TIME & BOBA CULTURE</span>
+          <h3 data-i18n="c3_title">半糖少冰！在手搖飲店體驗最道地的台灣打工生活</h3>
+          <p data-i18n="c3_desc">
+            申請合法工作證後，許多留學生會選擇到餐廳或手搖飲料店打工。站在不鏽鋼紅茶桶與封口機前，為客人遞上一杯現搖珍珠奶茶，聽著街外機車穿梭與招牌燈火，是最快速融入台灣社會與練習中文的方式。
+          </p>
+          <ul class="chapter-highlights">
+            <li data-i18n="c3_h1">學會客製化術語：「微糖微冰」、「去冰加珍珠」、「要統編嗎」</li>
+            <li data-i18n="c3_h2">留學生持有效工作證，學期中每週合法工時上限為 20 小時</li>
+            <li data-i18n="c3_h3">下班後順便在巷口麵攤吃碗宵夜，感受越夜越熱鬧的街道</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 章節 4: 畢業典禮與友誼 (對應圖1) -->
+      <article class="chapter-card reverse" id="graduation">
+        <div class="chapter-media" onclick="openLightbox('img-grad', '章節 04：椰林下的畢業自拍')">
+          <img id="img-grad" src="photo1.jpg" alt="畢業生捧著向日葵與小熊自拍" onerror="handleImgError(this, '請放入畢業照 photo1.jpg')" />
+          <span class="media-caption">🔍 點擊放大檢視</span>
+        </div>
+        <div class="chapter-body">
+          <span class="chapter-num tag-grad">04 · GRADUATION & MEMORIES</span>
+          <h3 data-i18n="c4_title">捧著向日葵與畢業小熊，把台灣變成第二個家</h3>
+          <p data-i18n="c4_desc">
+            轉眼到了六月畢業季，穿著紅領與藍領的學士袍，和來自各地的摯友在椰林道上舉起手機自拍。手中的向日葵花束與畢業小熊玩偶，見證了數年來的努力、文化碰撞與最閃亮的青春回憶。
+          </p>
+          <ul class="chapter-highlights">
+            <li data-i18n="c4_h1">向日葵在台灣象徵前程似錦與陽光祝福，是畢業典禮必備花束</li>
+            <li data-i18n="c4_h2">校園各角落都擠滿前來祝賀的親友與拍照人潮</li>
+            <li data-i18n="c4_h3">畢業後可選擇留台求職（評點制）或帶著滿滿故事啟程</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 留學生實用生存指南 -->
+  <section class="section" id="guide">
+    <div class="section-header">
+      <span class="eyebrow" data-i18n="guide_eyebrow">SURVIVAL TOOLKIT</span>
+      <h2 data-i18n="guide_title">來台留學生實用生存指南</h2>
+      <p data-i18n="guide_sub">整理剛抵達台灣最需要的交通、打工與日常生活小撇步。</p>
+    </div>
+
+    <div class="guide-box">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(event, 'tab-transport')" data-i18n="tab1">🚇 交通與通勤</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-work')" data-i18n="tab2">💼 校園與打工</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab3-food')" data-i18n="tab3">🧋 飲食與生活</button>
+      </div>
+
+      <div id="tab-transport" class="tab-panel active">
+        <div class="tip-card">
+          <div class="tip-icon">💳</div>
+          <h4>悠遊卡 / TPASS 月票</h4>
+          <p>一張學生證悠遊卡即可搭捷運、公車、騎 YouBike 並在超商付款。若每天跨縣市或長距離通勤，TPASS 1200 通勤月票非常划算。</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🚲</div>
+          <h4>校內單車與 YouBike</h4>
+          <p>校內可購買二手腳踏車並記得申請車證以免被拖吊；校外短程移動使用 YouBike 2.0，前 30 分鐘在雙北多有優惠。</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">☔</div>
+          <h4>雨天裝備必備</h4>
+          <p>台北與北部冬季容易下雨，書包裡常備折疊傘與防水鞋套，才不會在捷運站出口手忙腳亂。</p>
+        </div>
+      </div>
+
+      <div id="tab-work" class="tab-panel">
+        <div class="tip-card">
+          <div class="tip-icon">📄</div>
+          <h4>申請外國學生工作證</h4>
+          <p>外籍生／僑生打工前必須先透過勞動部系統申請工作許可函。學期中每週最多 20 小時，寒暑假則無時數限制。</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🏥</div>
+          <h4>健保卡與學校平安保險</h4>
+          <p>連續居留滿 6 個月後即可加入全民健保，在台灣看醫生非常方便且費用親民，就醫時記得攜帶健保卡與居留證。</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">📚</div>
+          <h4>善用國際事務處 (OIA)</h4>
+          <p>居留證延簽、獎學金資訊、語伴計畫或租屋諮詢，各大學的國際事務處都是你最可靠的後盾。</p>
+        </div>
+      </div>
+
+      <div id="tab3-food" class="tab-panel">
+        <div class="tip-card">
+          <div class="tip-icon">🧋</div>
+          <h4>手搖飲甜度冰塊密碼</h4>
+          <p>台灣飲料店可自訂甜度（全糖/少糖/半糖/微糖/無糖）與冰塊（正常/少冰/微冰/去冰），推薦從「微糖微冰」開始嘗試！</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🏪</div>
+          <h4>全能的 24 小時便利商店</h4>
+          <p>7-ELEVEN 與全家不只是買早餐和咖啡的地方，還可以繳學費、寄包裹、列印報告、買車票，半夜不怕餓肚子。</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">♻️</div>
+          <h4>發票對獎與垃圾分類</h4>
+          <p>記得下載「統一發票兌獎」APP 存載具，每兩個月對獎一次是台灣生活的小確幸；丟垃圾則需配合垃圾車音樂與專用垃圾袋。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="font-size:1.1rem;">台灣留學生生活誌 · Taiwan Study Journal</strong>
+        <p style="margin-top:6px;">以影像與故事收藏留學台灣的每一刻日常。</p>
+      </div>
+      <p>© 2026 Taiwan Study Journal. Designed with warmth for students in Taiwan.</p>
+    </div>
+  </footer>
+
+  <!-- 燈箱 Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeLightbox()">×</button>
+      <img id="lightbox-img" src="" alt="放大預覽" />
+      <div class="lightbox-caption">
+        <strong id="lightbox-title"></strong>
+        <span style="font-size:0.85rem; color:var(--muted);">台灣留學生日常影像</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 雙語字典
+    const i18n = {
+      zh: {
+        brand: "台灣留學生生活誌",
+        nav_campus: "校園日常",
+        nav_commute: "城市通勤",
+        nav_boba: "打工與美食",
+        nav_grad: "畢業回憶",
+        nav_guide: "生存指南",
+        nav_cta: "留學必看",
+        hero_tag: "🌴 Study & Live in Taiwan · 台北留學日常",
+        hero_title: "從椰林大道到台北車站，記錄你在<span>台灣</span>的每一個青春日常",
+        hero_desc: "騎著單車穿梭在紅磚校舍之間、搭上往台北車站的捷運、在街角手搖飲店打工學會第一句台語，直到鳳凰花開時捧著向日葵拍下畢業合照——這就是屬於台灣留學生的真實日常。",
+        hero_btn1: "探索四大生活場景 ↓",
+        hero_btn2: "查看留學指南",
+        stat1: "便利商店與城市溫度",
+        stat2: "最方便的校園通勤網",
+        stat3: "專屬台灣的人情味",
+        hero_badge: "金色夕陽下的校園大道 · 遠眺台北 101",
+        chapters_eyebrow: "FOUR CHAPTERS OF TAIWAN LIFE",
+        chapters_title: "四張照片，讀懂台灣留學生活的四種模樣",
+        chapters_sub: "點擊任一張照片可放大檢視細節，帶你從開學走到畢業。",
+        c1_title: "椰林樹影下，騎著單車趕早八的校園日常",
+        c1_desc: "台灣的大學校園總是充滿生氣。清晨微涼的陽光灑在紅磚建築與高聳的椰子樹上，學生們背著後背包、騎著附有菜籃的腳踏車穿梭於教學大樓之間，抬頭還能看見遠方的台北 101。",
+        c1_h1: "二手腳踏車與 YouBike 是校園內最必備的移動神器",
+        c1_h2: "綜合教學大樓與圖書館是期中考週的共同戰場",
+        c1_h3: "下課後與各國同學在草地散步、討論分組報告",
+        c2_title: "下一站：台北車站，隨身一把傘的捷運日常",
+        c2_desc: "結束一天的課程或前往市區實習，只要一張悠遊卡（EasyCard）就能暢行大台北。在乾淨安靜的捷運車廂裡，大家低頭滑著手機、戴上耳機複習筆記，手邊總少不了一把應付台北午後陣雨的長傘。",
+        c2_h1: "台北車站是串聯高鐵、台鐵與多條捷運線的心臟樞紐",
+        c2_h2: "車廂內禁止飲食與口香糖，是留學生第一天就學會的默契",
+        c2_h3: "通勤時間也是滑手機查詢美食地圖與聯絡朋友的片刻",
+        c3_title: "半糖少冰！在手搖飲店體驗最道地的台灣打工生活",
+        c3_desc: "申請合法工作證後，許多留學生會選擇到餐廳或手搖飲料店打工。站在不鏽鋼紅茶桶與封口機前，為客人遞上一杯現搖珍珠奶茶，聽著街外機車穿梭與招牌燈火，是最快速融入台灣社會與練習中文的方式。",
+        c3_h1: "學會客製化術語：「微糖微冰」、「去冰加珍珠」、「要統編嗎」",
+        c3_h2: "留學生持有效工作證，學期中每週合法工時上限為 20 小時",
+        c3_h3: "下班後順便在巷口麵攤吃碗宵夜，感受越夜越熱鬧的街道",
+        c4_title: "捧著向日葵與畢業小熊，把台灣變成第二個家",
+        c4_desc: "轉眼到了六月畢業季，穿著紅領與藍領的學士袍，和來自各地的摯友在椰林道上舉起手機自拍。手中的向日葵花束與畢業小熊玩偶，見證了數年來的努力、文化碰撞與最閃亮的青春回憶。",
+        c4_h1: "向日葵在台灣象徵前程似錦與陽光祝福，是畢業典禮必備花束",
+        c4_h2: "校園各角落都擠滿前來祝賀的親友與拍照人潮",
+        c4_h3: "畢業後可選擇留台求職（評點制）或帶著滿滿故事啟程",
+        guide_eyebrow: "SURVIVAL TOOLKIT",
+        guide_title: "來台留學生實用生存指南",
+        guide_sub: "整理剛抵達台灣最需要的交通、打工與日常生活小撇步。",
+        tab1: "🚇 交通與通勤",
+        tab2: "💼 校園與打工",
+        tab3: "🧋 飲食與生活"
+      },
+      en: {
+        brand: "Taiwan Study Journal",
+        nav_campus: "Campus",
+        nav_commute: "Commute",
+        nav_boba: "Work & Boba",
+        nav_grad: "Graduation",
+        nav_guide: "Guide",
+        nav_cta: "Essential Tips",
+        hero_tag: "🌴 Study & Live in Taiwan · Taipei Student Life",
+        hero_title: "From Royal Palm Boulevard to Taipei Main Station: Your Youth in <span>Taiwan</span>",
+        hero_desc: "Cycling past red-brick halls, commuting on the Taipei MRT, working part-time at a local bubble tea shop, and taking graduation selfies with sunflowers—capture the real life of an international student in Taiwan.",
+        hero_btn1: "Explore 4 Chapters ↓",
+        hero_btn2: "Student Survival Guide",
+        stat1: "24/7 Convenience & Warmth",
+        stat2: "Seamless MRT & Bike Network",
+        stat3: "Unforgettable Hospitality",
+        hero_badge: "Golden hour on campus · Taipei 101 in the distance",
+        chapters_eyebrow: "FOUR CHAPTERS OF TAIWAN LIFE",
+        chapters_title: "Four Moments That Define Studying in Taiwan",
+        chapters_sub: "Click any photo to zoom in and explore student life from day one to graduation.",
+        c1_title: "Biking Beneath Palm Trees to Make Your 8 AM Lecture",
+        c1_desc: "Taiwanese campuses are full of life. Under morning sunlight along red-brick academic buildings and towering palms, students ride bicycles with front baskets to class while spotting Taipei 101 on the horizon.",
+        c1_h1: "A second-hand bike or YouBike is your best friend on campus",
+        c1_h2: "General academic buildings and libraries come alive during midterms",
+        c1_h3: "Strolling and discussing group projects with classmates after class",
+        c2_title: "Next Station: Taipei Main Station — Commuting with an Umbrella",
+        c2_desc: "With just an EasyCard, getting around Greater Taipei is effortless. Inside the clean, quiet MRT train, students check their phones and always carry an umbrella for Taipei's sudden rain showers.",
+        c2_h1: "Taipei Main Station connects MRT, HSR, and regular trains island-wide",
+        c2_h2: "No eating or drinking inside the MRT—a rule every student learns on day one",
+        c2_h3: "Commuting time is perfect for checking food maps and messaging friends",
+        c3_title: "Half Sugar, Less Ice! Working Part-Time at a Boba Shop",
+        c3_desc: "With a valid student work permit, many international students take part-time jobs at local drink shops. Sealing fresh pearl milk tea cups while scooters hum outside is the fastest way to practice Mandarin and blend into local life.",
+        c3_h1: "Master local ordering terms like 'Wei-tang Wei-bing' (less sugar & ice)",
+        c3_h2: "International students can legally work up to 20 hours/week during semesters",
+        c3_h3: "Grab late-night noodles down the street right after your evening shift",
+        c4_title: "Holding Sunflowers & Teddy Bears: Making Taiwan a Second Home",
+        c4_desc: "When June graduation arrives, students gather in academic gowns under the palm trees for group selfies. Sunflowers and graduation bears celebrate years of growth, friendships, and unforgettable memories.",
+        c4_h1: "Sunflowers symbolize bright futures and warm wishes in Taiwan",
+        c4_h2: "Families, friends, and alumni fill every corner of the campus",
+        c4_h3: "Explore post-graduation career paths in Taiwan via the point-based system",
+        guide_eyebrow: "SURVIVAL TOOLKIT",
+        guide_title: "Practical Survival Guide for Students in Taiwan",
+        guide_sub: "Quick tips on transportation, part-time work permits, and daily conveniences.",
+        tab1: "🚇 Transit & Bikes",
+        tab2: "💼 Campus & Work",
+        tab3: "🧋 Food & Daily Life"
+      }
+    };
+
+    let currentLang = 'zh';
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) {
+          el.innerHTML = i18n[currentLang][key];
+        }
+      });
+    });
+
+    // 頁籤切換
+    function switchTab(event, tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    // 燈箱功能
+    function openLightbox(imgId, title) {
+      const src = document.getElementById(imgId).src;
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    // 若同資料夾找不到圖片，產生美觀 SVG 佔位圖
+    function handleImgError(imgEl, label) {
+      imgEl.onerror = null;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <rect width="800" height="500" fill="#EAE2D6"/>
+          <rect x="24" y="24" width="752" height="452" rx="16" fill="none" stroke="#CBBFA9" stroke-width="3" stroke-dasharray="10 8"/>
+          <text x="400" y="235" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold" fill="#5F6C7B">${label}</text>
+          <text x="400" y="275" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#8A7E6E">請將照片置於同資料夾，或點擊上方工具列直接匯入</text>
+        </svg>
+      `;
+      imgEl.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // 讓使用者直接從電腦選取圖片預覽
+    function loadLocalImg(input, ...targetIds) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        targetIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.src = e.target.result;
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>
